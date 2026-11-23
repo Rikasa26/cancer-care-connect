@@ -10,6 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
 
     // very small brute-force guard: max 5 failures per 10 minutes per session
+    
     $_SESSION['fails'] = array_filter($_SESSION['fails'] ?? [], fn($t) => $t > time() - 600);
     if (count($_SESSION['fails']) >= 5) {
         $error = 'Too many failed attempts. Please wait 10 minutes.';

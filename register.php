@@ -302,6 +302,7 @@ function switchRoleFields() {
 }
 
 // Run as soon as page loads
+
 document.addEventListener('DOMContentLoaded', switchRoleFields);
 </script>
 
