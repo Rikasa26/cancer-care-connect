@@ -1,0 +1,104 @@
+/* ==========================================================================
+   1. COLOR VARIABLES & THEME SETUP
+   ========================================================================== */
+:root { 
+    --ccc-purple: #6f42c1; 
+    --ccc-purple-dark: #4b2a91; 
+    --ccc-blue: #0d6efd; 
+    --ccc-soft: #f4f0fb; 
+}
+
+/* ==========================================================================
+   2. GLOBAL LAYOUT & STICKY FOOTER RULES
+   ========================================================================== */
+html {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+body { 
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background: #faf8fe; 
+    color: #2b2540; 
+}
+
+/* Forces main content to expand and keep footer locked at the bottom */
+main, .flex-fill {
+    flex: 1 0 auto;
+}
+
+/* Prevent footer from shrinking or jumping */
+.ccc-footer { 
+    flex-shrink: 0;
+    background: #2b2540; 
+    color: #d9d3ea; 
+}
+
+/* ==========================================================================
+   3. NAVIGATION & HERO SECTION
+   ========================================================================== */
+.ccc-nav { 
+    background: linear-gradient(90deg, var(--ccc-purple-dark), var(--ccc-purple) 60%, var(--ccc-blue)); 
+}
+
+.ccc-nav .nav-link.active { 
+    font-weight: 600; 
+    border-bottom: 2px solid #fff; 
+}
+
+.hero { 
+    background: linear-gradient(120deg, var(--ccc-purple-dark), var(--ccc-purple) 55%, var(--ccc-blue)); 
+    color: #fff; 
+    border-radius: 1rem; 
+    padding: 3rem 2rem; 
+}
+
+/* ==========================================================================
+   4. CARDS & UI COMPONENTS
+   ========================================================================== */
+.card { 
+    border: 0; 
+    box-shadow: 0 2px 10px rgba(75, 42, 145, .08); 
+    border-radius: .9rem; 
+}
+
+.card-header { 
+    background: var(--ccc-soft); 
+    border-bottom: 0; 
+    font-weight: 600; 
+    border-radius: .9rem .9rem 0 0 !important; 
+}
+
+.stat { 
+    font-size: 2rem; 
+    font-weight: 700; 
+    color: var(--ccc-purple-dark); 
+}
+
+.btn-primary { 
+    background: var(--ccc-purple); 
+    border-color: var(--ccc-purple); 
+}
+
+.btn-primary:hover { 
+    background: var(--ccc-purple-dark); 
+    border-color: var(--ccc-purple-dark); 
+}
+
+.duplicate-banner { 
+    border-left: 6px solid #dc3545; 
+    background: #fff1f1; 
+}
+
+.bar { 
+    height: 10px; 
+    border-radius: 5px; 
+    background: linear-gradient(90deg, var(--ccc-purple), var(--ccc-blue)); 
+}
+
+.table > :not(caption) > * > * { 
+    vertical-align: middle; 
+}
