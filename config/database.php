@@ -6,7 +6,7 @@
  */
 
 define('APP_NAME', 'Cancer Care Connect');
-define('BASE_URL', '/cancercare-connect');          // URL path of this project
+define('BASE_URL', '/cancer-care-connect');          // URL path of this project
 define('UPLOAD_DIR', dirname(__DIR__) . '/uploads'); // protected by uploads/.htaccess
 define('MAX_UPLOAD_BYTES', 5 * 1024 * 1024);         // 5 MB
 
