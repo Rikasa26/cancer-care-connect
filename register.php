@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if ($password !== ($_POST['password2'] ?? '')) $errors[] = 'Passwords do not match.';
 
-    $q = $pdo->prepare('SELECT 1 FROM users WHERE email = ?'); 
+    $q = $pdo->prepare('SELECT 1 FROM users WHERE email = ?');
     $q->execute([$email]);
     if ($q->fetch()) $errors[] = 'This email is already registered.';
 
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($role === 'patient') {
         $nic = strtoupper(trim($_POST['nic'] ?? ''));
         if (!validNic($nic)) $errors[] = 'Enter a valid NIC (9 digits + V, or 12 digits).';
-        $q = $pdo->prepare('SELECT 1 FROM patient_profiles WHERE nic_number = ?'); 
+        $q = $pdo->prepare('SELECT 1 FROM patient_profiles WHERE nic_number = ?');
         $q->execute([$nic]);
         if ($q->fetch()) $errors[] = 'A patient with this NIC is already registered.';
 
@@ -46,13 +46,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $desc  = trim($_POST['description'] ?? '');
         $cap   = (float)($_POST['capacity'] ?? 0);
         $ops   = array_values(array_intersect($_POST['operating'] ?? [], SL_DISTRICTS));
-        
+
         if ($regNo === '') $errors[] = 'NGO registration number is required.';
         if ($year < 1900 || $year > (int)date('Y')) $errors[] = 'Enter a valid year established.';
         if ($addr === '' || $desc === '') $errors[] = 'Address and description are required.';
         if (!$ops) $errors[] = 'Select at least one operating district.';
-        
-        $q = $pdo->prepare('SELECT 1 FROM charities WHERE registration_number = ?'); 
+
+        $q = $pdo->prepare('SELECT 1 FROM charities WHERE registration_number = ?');
         $q->execute([$regNo]);
         if ($q->fetch()) $errors[] = 'This NGO registration number is already registered.';
 
@@ -70,19 +70,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         $pdo->beginTransaction();
         try {
-            $ins = $pdo->prepare('INSERT INTO users (name, email, password_hash, role, phone, district, status, hospital_name, employee_id, designation) VALUES (?,?,?,?,?,?,?,?,?,?)');
-            $ins->execute([
-                $name, 
-                $email, 
-                password_hash($password, PASSWORD_BCRYPT), 
-                $role, 
-                $phone, 
-                $district, 
-                'active',
-                $role === 'verifier' ? $hospitalName : null,
-                $role === 'verifier' ? $employeeId : null,
-                $role === 'verifier' ? $designation : null
-            ]);
+            if ($role === 'verifier') {
+                $ins = $pdo->prepare('INSERT INTO users (name, email, password_hash, role, phone, district, status, hospital_name, employee_id, designation) VALUES (?,?,?,?,?,?,?,?,?,?)');
+                $ins->execute([
+                    $name,
+                    $email,
+                    password_hash($password, PASSWORD_BCRYPT),
+                    $role,
+                    $phone,
+                    $district,
+                    'active',
+                    $hospitalName,
+                    $employeeId,
+                    $designation
+                ]);
+            } else {
+                $ins = $pdo->prepare('INSERT INTO users (name, email, password_hash, role, phone, district, status) VALUES (?,?,?,?,?,?,?)');
+                $ins->execute([
+                    $name,
+                    $email,
+                    password_hash($password, PASSWORD_BCRYPT),
+                    $role,
+                    $phone,
+                    $district,
+                    'active'
+                ]);
+            }
+
             $uid = (int)$pdo->lastInsertId();
 
             if ($role === 'patient') {
@@ -115,9 +129,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect('login.php');
 
         } catch (Throwable $ex) {
-            $pdo->rollBack();
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
             error_log($ex->getMessage());
-            $errors[] = 'Registration failed. Please try again.';
+            $errors[] = 'Registration failed: ' . $ex->getMessage();
         }
     }
 }
@@ -157,8 +173,6 @@ $activeRole = $old['role'] ?? 'patient';
                 <option value="verifier" <?= $activeRole === 'verifier' ? 'selected' : '' ?>>Hospital / Verifier</option>
               </select>
             </div>
-
-            
 
             <!-- Patient Specific Fields -->
             <div id="patientFields" class="col-12 <?= $activeRole === 'patient' ? '' : 'd-none' ?>">
@@ -250,20 +264,18 @@ $activeRole = $old['role'] ?? 'patient';
 
             <!-- Hospital / Verifier Specific Fields -->
             <div id="verifierFields" class="col-12 <?= $activeRole === 'verifier' ? '' : 'd-none' ?>">
-              
-                
-                  <div class="col-md-12">
-                    <label class="form-label fw-semibold">Hospital / Institution Name</label>
-                    <input name="hospital_name" class="form-control" value="<?= $v('hospital_name') ?>" placeholder="e.g. Apeksha Hospital Maharagama">
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label fw-semibold">Staff / Medical Registration ID</label>
-                    <input name="employee_id" class="form-control" value="<?= $v('employee_id') ?>" placeholder="e.g. HP-9021">
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label fw-semibold">Designation / Role</label>
-                    <input name="designation" class="form-control" value="<?= $v('designation') ?>" placeholder="e.g. Oncology Social Worker">
-                  </div>
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <label class="form-label fw-semibold">Hospital / Institution Name</label>
+                  <input name="hospital_name" class="form-control" value="<?= $v('hospital_name') ?>" placeholder="e.g. Apeksha Hospital Maharagama">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Staff / Medical Registration ID</label>
+                  <input name="employee_id" class="form-control" value="<?= $v('employee_id') ?>" placeholder="e.g. HP-9021">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Designation / Role</label>
+                  <input name="designation" class="form-control" value="<?= $v('designation') ?>" placeholder="e.g. Oncology Social Worker">
                 </div>
               </div>
             </div>
@@ -286,12 +298,10 @@ function switchRoleFields() {
   const charity = document.getElementById('charityFields');
   const verifier = document.getElementById('verifierFields');
 
-  // Force all sub-sections to hide first
   if (patient) patient.classList.add('d-none');
   if (charity) charity.classList.add('d-none');
   if (verifier) verifier.classList.add('d-none');
 
-  // Unhide only the section matching the dropdown value
   if (selectedRole === 'patient' && patient) {
     patient.classList.remove('d-none');
   } else if (selectedRole === 'charity' && charity) {
@@ -300,8 +310,6 @@ function switchRoleFields() {
     verifier.classList.remove('d-none');
   }
 }
-
-// Run as soon as page loads
 
 document.addEventListener('DOMContentLoaded', switchRoleFields);
 </script>
