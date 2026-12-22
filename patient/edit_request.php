@@ -1,7 +1,7 @@
 <?php
 /**
- * Edit Aid Request Page
- * Allows patients to update and re-submit aid requests that require more information from the charity.
+- Edit Aid Request Page
+- Allows patients to update and re-submit aid requests that require more information from the charity.
  */
 
 $pageTitle = 'Edit Aid Request';
