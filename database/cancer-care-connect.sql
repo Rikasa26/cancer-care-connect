@@ -264,11 +264,11 @@ INSERT INTO `duplicate_aid_rules` (`category_id`,`lookback_days`,`description`) 
 
 -- Demo users. Password for ALL of them: CancerCare@2024
 INSERT INTO `users` (`id`,`name`,`email`,`password_hash`,`role`,`phone`,`district`,`status`) VALUES
-(1,'Priyantha Jayawardena','patient@cancercare.lk','$2y$10$QaJ4yH0LA6KL.MQFLou0tOHMrjhWVpgXf5sUEyd1EyXfbjRSYToKi','patient','+94 77 452 9811','Galle','active'),
+(1,'Priyantha Jayawardena','priyantha@gmali.com','$2y$10$QaJ4yH0LA6KL.MQFLou0tOHMrjhWVpgXf5sUEyd1EyXfbjRSYToKi','patient','+94 77 452 9811','Galle','active'),
 (2,'Sri Lanka Cancer Society','charity@cancercare.lk','$2y$10$QaJ4yH0LA6KL.MQFLou0tOHMrjhWVpgXf5sUEyd1EyXfbjRSYToKi','charity','+94 11 258 5879','Colombo','active'),
 (3,'Mrs. Kusuma Ranasinghe (Social Services)','verifier@cancercare.lk','$2y$10$QaJ4yH0LA6KL.MQFLou0tOHMrjhWVpgXf5sUEyd1EyXfbjRSYToKi','verifier','+94 11 285 0253','Colombo','active'),
 (4,'K. S. Mendis (System Administrator)','admin@cancercare.lk','$2y$10$QaJ4yH0LA6KL.MQFLou0tOHMrjhWVpgXf5sUEyd1EyXfbjRSYToKi','admin','+94 77 123 4567','Colombo','active'),
-(5,'Nirmala Kumari Weerasinghe','patient2@cancercare.lk','$2y$10$QaJ4yH0LA6KL.MQFLou0tOHMrjhWVpgXf5sUEyd1EyXfbjRSYToKi','patient','+94 71 893 2140','Kurunegala','active'),
+(5,'Nirmala Kumari Weerasinghe','kumari@gmail.com','$2y$10$QaJ4yH0LA6KL.MQFLou0tOHMrjhWVpgXf5sUEyd1EyXfbjRSYToKi','patient','+94 71 893 2140','Kurunegala','active'),
 (6,'Suwa Arana Care Foundation','charity2@cancercare.lk','$2y$10$QaJ4yH0LA6KL.MQFLou0tOHMrjhWVpgXf5sUEyd1EyXfbjRSYToKi','charity','+94 11 289 4432','Colombo','active'),
 (7,'Hope Cancer Care Trust','charity3@cancercare.lk','$2y$10$QaJ4yH0LA6KL.MQFLou0tOHMrjhWVpgXf5sUEyd1EyXfbjRSYToKi','charity','+94 11 258 0000','Colombo','active');
 
