@@ -65,7 +65,7 @@ require __DIR__ . '/includes/header.php';
       <button class="btn btn-primary w-100">Login</button>
     </form>
     <hr>
-    <p class="small text-muted mb-1"> (password <code>CancerCare@2024</code>):</p>
+    
    
   </div></div>
 </div></div>
