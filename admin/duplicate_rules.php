@@ -50,6 +50,5 @@ require __DIR__ . '/../includes/header.php';
 </tbody></table></div></div>
 
 <?php 
-// Include shared layout footer
 require __DIR__ . '/../includes/footer.php'; 
 ?>
