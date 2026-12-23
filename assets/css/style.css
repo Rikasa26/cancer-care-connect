@@ -1,104 +1,309 @@
 /* ==========================================================================
    1. COLOR VARIABLES & THEME SETUP
    ========================================================================== */
-:root { 
-    --ccc-purple: #6f42c1; 
-    --ccc-purple-dark: #4b2a91; 
-    --ccc-blue: #0d6efd; 
-    --ccc-soft: #f4f0fb; 
+
+:root {
+    --ccc-purple: #6f42c1;
+    --ccc-purple-dark: #4b2a91;
+    --ccc-blue: #0d6efd;
+    --ccc-soft: #f4f0fb;
 }
 
 /* ==========================================================================
-   2. GLOBAL LAYOUT & STICKY FOOTER RULES
+   2. GLOBAL LAYOUT & FIXED BLURRED BACKGROUND
    ========================================================================== */
 html {
     height: 100%;
     box-sizing: border-box;
 }
 
-body { 
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+body {
     min-height: 100%;
     display: flex;
     flex-direction: column;
     margin: 0;
-    background: #faf8fe; 
-    color: #2b2540; 
+    background: #faf8fe;
+    color: #2b2540;
+    position: relative;
+    isolation: isolate;
 }
 
-/* Forces main content to expand and keep footer locked at the bottom */
-main, .flex-fill {
+/* Fixed background image with blur effect */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: url('../images/bg.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(5px);
+
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Light overlay for readability */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background: rgba(250, 248, 254, 0.45);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   3. MAIN CONTENT & STICKY FOOTER
+   ========================================================================== */
+
+main,
+.flex-fill {
     flex: 1 0 auto;
 }
+/* Footer Purple Radial Glow */
+.ccc-footer {
+    position: relative;
+    overflow: hidden;
+    background: #6f42c1;
+    color:#ffffff;
+    isolation: isolate;
+}
 
-/* Prevent footer from shrinking or jumping */
-.ccc-footer { 
-    flex-shrink: 0;
-    background: #2b2540; 
-    color: #d9d3ea; 
+.ccc-footer::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 250px;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        rgba(58, 64, 239, 0.55) 0%,
+        rgba(111, 66, 193, 0.25) 45%,
+        transparent 75%
+    );
+    filter: blur(35px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.ccc-footer > * {
+    position: relative;
+    z-index: 1;
 }
 
 /* ==========================================================================
-   3. NAVIGATION & HERO SECTION
+   4. NAVIGATION BAR
    ========================================================================== */
-.ccc-nav { 
-    background: linear-gradient(90deg, var(--ccc-purple-dark), var(--ccc-purple) 60%, var(--ccc-blue)); 
+
+.ccc-nav {
+    background: linear-gradient(
+        90deg,
+        var(--ccc-purple-dark),
+        var(--ccc-purple) 60%,
+        var(--ccc-blue)
+    );
 }
 
-.ccc-nav .nav-link.active { 
-    font-weight: 600; 
-    border-bottom: 2px solid #fff; 
+.ccc-nav .navbar-brand {
+    font-weight: 600;
+    color: #ffffff;
 }
 
-.hero { 
-    background: linear-gradient(120deg, var(--ccc-purple-dark), var(--ccc-purple) 55%, var(--ccc-blue)); 
-    color: #fff; 
-    border-radius: 1rem; 
-    padding: 3rem 2rem; 
+.ccc-nav .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.2s ease;
 }
+
+.ccc-nav .nav-link:hover {
+    color: #ffffff;
+}
+
+.ccc-nav .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid #ffffff;
+}
+
 
 /* ==========================================================================
-   4. CARDS & UI COMPONENTS
+   5. HERO SECTION
    ========================================================================== */
-.card { 
-    border: 0; 
-    box-shadow: 0 2px 10px rgba(75, 42, 145, .08); 
-    border-radius: .9rem; 
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        var(--ccc-purple-dark),
+        var(--ccc-purple) 55%,
+        var(--ccc-blue)
+    );
+
+    color: #ffffff;
+    border-radius: 1rem;
+    padding: 3rem 2rem;
 }
 
-.card-header { 
-    background: var(--ccc-soft); 
-    border-bottom: 0; 
-    font-weight: 600; 
-    border-radius: .9rem .9rem 0 0 !important; 
+
+/* ==========================================================================
+   6. CARDS & CONTENT SECTIONS
+   ========================================================================== */
+
+.card {
+    border: 0;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 10px rgba(75, 42, 145, 0.08);
+    border-radius: 0.9rem;
 }
 
-.stat { 
-    font-size: 2rem; 
-    font-weight: 700; 
-    color: var(--ccc-purple-dark); 
+.card-header {
+    background: var(--ccc-soft);
+    border-bottom: 0;
+    font-weight: 600;
+    border-radius: 0.9rem 0.9rem 0 0 !important;
 }
 
-.btn-primary { 
-    background: var(--ccc-purple); 
-    border-color: var(--ccc-purple); 
+.card-body {
+    color: #2b2540;
 }
 
-.btn-primary:hover { 
-    background: var(--ccc-purple-dark); 
-    border-color: var(--ccc-purple-dark); 
+
+/* ==========================================================================
+   7. DASHBOARD STATISTICS
+   ========================================================================== */
+
+.stat {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ccc-purple-dark);
 }
 
-.duplicate-banner { 
-    border-left: 6px solid #dc3545; 
-    background: #fff1f1; 
+
+/* ==========================================================================
+   8. BUTTONS
+   ========================================================================== */
+
+.btn-primary {
+    background: var(--ccc-purple);
+    border-color: var(--ccc-purple);
 }
 
-.bar { 
-    height: 10px; 
-    border-radius: 5px; 
-    background: linear-gradient(90deg, var(--ccc-purple), var(--ccc-blue)); 
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--ccc-purple-dark);
+    border-color: var(--ccc-purple-dark);
 }
 
-.table > :not(caption) > * > * { 
-    vertical-align: middle; 
+.btn-outline-primary {
+    color: var(--ccc-purple);
+    border-color: var(--ccc-purple);
+}
+
+.btn-outline-primary:hover {
+    background: var(--ccc-purple);
+    border-color: var(--ccc-purple);
+}
+
+
+/* ==========================================================================
+   9. ALERTS & DUPLICATE NOTIFICATIONS
+   ========================================================================== */
+
+.duplicate-banner {
+    border-left: 6px solid #dc3545;
+    background: #fff1f1;
+}
+
+
+/* ==========================================================================
+   10. PROGRESS BAR
+   ========================================================================== */
+
+.bar {
+    height: 10px;
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        var(--ccc-purple),
+        var(--ccc-blue)
+    );
+}
+
+
+/* ==========================================================================
+   11. TABLES
+   ========================================================================== */
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+.table {
+    background: rgba(255, 255, 255, 0.94);
+}
+
+
+/* ==========================================================================
+   12. FORMS & INPUT FIELDS
+   ========================================================================== */
+
+.form-control,
+.form-select {
+    border-radius: 0.5rem;
+    border-color: #ddd5ee;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ccc-purple);
+    box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.15);
+}
+
+
+/* ==========================================================================
+   13. LINKS
+   ========================================================================== */
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+
+/* ==========================================================================
+   14. MOBILE RESPONSIVE BACKGROUND
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    body::before {
+        background-position: center;
+        filter: blur(5px);
+    }
+
+    .hero {
+        padding: 2rem 1.25rem;
+    }
+
+    .stat {
+        font-size: 1.6rem;
+    }
+
 }
